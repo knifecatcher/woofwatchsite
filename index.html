@@ -3,13 +3,14 @@ layout: oasis
 css: oasis
 title: "WoofWatch"
 ---
-<nav class="site-nav">
+{% assign events = site.data.events %}<nav class="site-nav">
   <div class="nav__inner">
     <a class="brand js-scroll" href="#section-hero">Home</a>
     <div class="nav__links">
       <a class="js-scroll" href="#section-trailer">Trailer</a>
       <a class="js-scroll" href="#section-features">Game</a>
-      <a class="js-scroll" href="#section-media">GIFs</a>
+      <a class="js-scroll" href="#section-media">GIFs</a>{% if events.size > 0 %}
+      <a class="js-scroll" href="#section-events">Events</a>{% endif %}
       <a class="js-scroll" href="#section-cta">Newsletter</a>
       <a href="/press" target="_blank" rel="noopener">Press Kit</a>
     </div>
@@ -28,7 +29,8 @@ title: "WoofWatch"
   <div class="nav__panel">
     <a class="js-scroll" href="#section-trailer">Trailer</a>
     <a class="js-scroll" href="#section-features">Game</a>
-    <a class="js-scroll" href="#section-media">GIFs</a>
+    <a class="js-scroll" href="#section-media">GIFs</a>{% if events.size > 0 %}
+    <a class="js-scroll" href="#section-events">Events</a>{% endif %}
     <a class="js-scroll" href="#section-cta">Newsletter</a>
     <a href="/press" target="_blank" rel="noopener">Press Kit</a>
   </div>
@@ -129,7 +131,25 @@ title: "WoofWatch"
   </div>
 </section>
 
-<section id="section-cta" class="section section--cta">
+{% if events.size > 0 %}<section id="section-events" class="section section--events" aria-labelledby="events-title">
+  <div class="container">
+    <div class="section__title">
+      <h2 id="events-title">Events</h2>
+    </div>
+    {%- for event in events %}
+    <article class="event">
+      <h3><a href="{{ event.url | escape }}">{{ event.name | escape }}</a></h3>
+      <div class="event__photos">
+        {%- for photo in event.photos %}
+        <img src="{{ photo.src | relative_url | escape }}" alt="{{ photo.alt | escape }}" loading="lazy" decoding="async">
+        {%- endfor %}
+      </div>
+    </article>
+    {%- endfor %}
+  </div>
+</section>
+
+{% endif %}<section id="section-cta" class="section section--cta">
   <div class="container cta__inner">
     <div>
       <div class="cta__links">

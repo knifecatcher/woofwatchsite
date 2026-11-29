@@ -24,6 +24,12 @@ jekyll server
 sass --watch sass/oasis.scss:oasis.css
 ```
 
+## Adding WoofWatch events
+
+Put two or three photos per event in `images/events/`. Follow the MAGWest entry in `_data/events.yml` to add the event name, official event URL, and each photo's path and alt text. Put newer events at the top of the list.
+
+Jekyll shows the Events section and its navigation links on the homepage when the list has at least one entry.
+
 ## Credits
 
 * [Google Fonts - Roboto](https://fonts.google.com)

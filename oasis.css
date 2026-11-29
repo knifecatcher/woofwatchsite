@@ -7,6 +7,7 @@
   --cloud: #f8f3e7;
   --glow: rgba(40, 242, 255, 0.35);
   --shadow: rgba(4, 6, 12, 0.6);
+  --media-width: min(80vw, 1100px);
 }
 
 *,
@@ -474,7 +475,7 @@ body.nav-open .nav__panel {
 }
 
 .game__panel img {
-  width: min(80vw, 1100px);
+  width: var(--media-width);
   height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
@@ -491,7 +492,7 @@ body.nav-open .nav__panel {
   grid-template-columns: auto 1fr;
   gap: 1.5rem;
   align-items: start;
-  width: min(80vw, 1100px);
+  width: var(--media-width);
   margin: 0 auto;
 }
 
@@ -524,7 +525,7 @@ body.nav-open .nav__panel {
 }
 
 .media__trailer {
-  width: min(80vw, 1100px);
+  width: var(--media-width);
   margin: 0 auto;
 }
 
@@ -545,16 +546,51 @@ body.nav-open .nav__panel {
   margin-top: 2.5rem;
   display: grid;
   gap: 1rem;
-  grid-template-columns: repeat(auto-fit, minmax(clamp(240px, 32vw, 360px), 1fr));
-  width: min(88vw, 1200px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: var(--media-width);
   margin-left: auto;
   margin-right: auto;
 }
 
 .media__shot {
+  width: 100%;
   border-radius: 4px;
   border: 1px solid rgba(255, 255, 255, 0.06);
   box-shadow: 0 16px 30px rgba(3, 5, 10, 0.4);
+}
+
+.section--events .container {
+  width: var(--media-width);
+}
+
+.event + .event {
+  margin-top: 3rem;
+  padding-top: 3rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.event h3 {
+  margin: 0;
+  color: var(--sunset);
+}
+
+.event h3 a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.event__photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.event__photos img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 18px;
 }
 
 .section--cta {
@@ -713,6 +749,10 @@ body.nav-open .nav__panel {
 }
 
 @media (max-width: 860px) {
+  .media__screenshots {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .game__copy {
     grid-template-columns: 1fr;
   }
@@ -748,6 +788,10 @@ body.nav-open .nav__panel {
 }
 
 @media (max-width: 560px) {
+  .media__screenshots {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .hero {
     padding-top: 7rem;
   }

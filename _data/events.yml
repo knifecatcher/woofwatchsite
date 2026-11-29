@@ -1,0 +1,15 @@
+# Put the newest event first.
+- name: "Playtesting & Pints @ The Detour SF"
+  url: "https://luma.com/ec4nl23c?tk=71pldD"
+  photos:
+    - src: "images/events/detour-sf-indie-arcade.webp"
+      alt: "The brightly lit B.A.D. Collective Indie Arcade sign at The Detour."
+    - src: "images/events/detour-sf-playtest.webp"
+      alt: "An attendee plays WoofWatch on a handheld beside the dog-mech figure at The Detour."
+- name: "MAGWest 2026"
+  url: "https://magwest.org/"
+  photos:
+    - src: "images/events/magwest-2026-demo.webp"
+      alt: "An attendee plays the WoofWatch demo beneath the booth banner at MAGWest."
+    - src: "images/events/magwest-2026-players.webp"
+      alt: "Two attendees sit at the WoofWatch booth with gameplay on the screens in front of them."
