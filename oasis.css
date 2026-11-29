@@ -542,6 +542,16 @@ body.nav-open .nav__panel {
   border-radius: 18px;
 }
 
+.media__frame--short {
+  max-width: 320px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.media__frame--short iframe {
+  aspect-ratio: 9 / 16;
+}
+
 .media__screenshots {
   margin-top: 2.5rem;
   display: grid;
