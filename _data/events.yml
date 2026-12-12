@@ -1,4 +1,11 @@
 # Put the newest event first.
+- name: "SF Game Dev + Unity Holiday Party 2026"
+  url: "https://luma.com/sfgamedev-holiday-party-2026"
+  photos:
+    - src: "images/events/sf_gamedev_holiday_party_2026_01.webp"
+      alt: "Attendees try a colorful robot game at the SF Game Dev + Unity Holiday Party."
+    - src: "images/events/sf_gamedev_holiday_party_2026_02.webp"
+      alt: "A WoofWatch robot figure stands at a game booth with event attendees nearby."
 - name: "Playtesting & Pints @ The Detour SF"
   url: "https://luma.com/ec4nl23c?tk=71pldD"
   photos:
