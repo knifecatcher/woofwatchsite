@@ -3,6 +3,31 @@ const navToggle = document.querySelector(".nav__toggle");
 const scrollLinks = document.querySelectorAll(".js-scroll");
 const revealNodes = document.querySelectorAll(".reveal");
 
+const heroImage = document.querySelector(".hero__image");
+const heroWordmark = document.querySelector(".hero__wordmark");
+const heroDemo = document.querySelector(".hero__coming");
+const heroActions = document.querySelector(".hero__actions");
+const heroWishlist = heroActions?.querySelector(".btn--steam");
+
+if (heroImage && heroWordmark && heroDemo && heroWishlist) {
+  const centerWishlist = () => {
+    const demoBottom = heroDemo.getBoundingClientRect().bottom;
+    const imageBottom = heroImage.getBoundingClientRect().bottom;
+    const actions = heroActions.getBoundingClientRect();
+    const targetCenter = (demoBottom + imageBottom) / 2;
+    const originalCenter = actions.top + actions.height / 2;
+    heroWishlist.style.top = `${targetCenter - originalCenter}px`;
+  };
+
+  centerWishlist();
+  window.addEventListener("resize", centerWishlist);
+
+  if ("ResizeObserver" in window) {
+    const observer = new ResizeObserver(centerWishlist);
+    [heroImage, heroWordmark, heroDemo, heroActions].forEach((element) => observer.observe(element));
+  }
+}
+
 if (navToggle) {
   navToggle.addEventListener("click", () => {
     const isOpen = document.body.classList.toggle("nav-open");

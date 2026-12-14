@@ -75,7 +75,8 @@ p {
 .site-nav {
   position: fixed;
   top: 0;
-  width: 100%;
+  right: 0;
+  left: 0;
   z-index: 100;
   background: rgba(10, 12, 20, 0.82);
   backdrop-filter: blur(16px);
@@ -136,7 +137,12 @@ p {
 }
 
 .nav__links {
+  flex-wrap: wrap;
   margin-right: auto;
+}
+
+.nav__actions {
+  flex: none;
 }
 
 .nav__links a {
@@ -246,14 +252,16 @@ body.nav-open .nav__panel {
 }
 
 .btn--steam {
-  gap: 0.5rem;
-  font-size: 0.85rem;
+  --steam-button-size: clamp(1rem, 5.2vw, 2rem);
+  gap: calc(0.5 * var(--steam-button-size));
+  padding: calc(0.7 * var(--steam-button-size)) calc(1.4 * var(--steam-button-size));
+  font-size: calc(0.85 * var(--steam-button-size));
   text-transform: uppercase;
   letter-spacing: 0.12em;
 }
 
 .btn--steam img {
-  height: 18px;
+  height: calc(1.125 * var(--steam-button-size));
   width: auto;
 }
 
@@ -314,7 +322,7 @@ body.nav-open .nav__panel {
 
 .hero {
   position: relative;
-  padding: 6.5rem 0 2rem;
+  padding: calc(6.5rem + 5vh) 0 2rem;
   min-height: 70vh;
   overflow: hidden;
 }
@@ -357,7 +365,6 @@ body.nav-open .nav__panel {
   justify-content: center;
   align-items: center;
   text-align: center;
-  transform: translateY(5vh);
 }
 
 .eyebrow {
@@ -396,6 +403,9 @@ body.nav-open .nav__panel {
   margin-top: 0.5rem;
 }
 
+.hero__actions .btn--steam {
+  position: relative;
+}
 
 .hero .container {
   width: min(1400px, 94vw);
@@ -803,7 +813,7 @@ body.nav-open .nav__panel {
   }
 
   .hero {
-    padding-top: 7rem;
+    padding-top: calc(7rem + 5vh);
   }
 
   .hero .container {
