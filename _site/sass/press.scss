@@ -299,9 +299,16 @@ p {
 #factsheet,
 #description,
 #media,
+#gifs,
 #branding,
 #contact {
   scroll-margin-top: 85px;
+}
+
+@media (min-width: 861px) {
+  #gifs .gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 560px) {
